@@ -15,7 +15,10 @@
     ];
     max-substitution-jobs = 4;
     http-connections = 8;
+    auto-optimise-store = true;
   };
+
+  services.journald.settings.Journal.SystemMaxUse = "300M";
 
   nixpkgs.hostPlatform = "x86_64-linux";
   nixpkgs.config = {
