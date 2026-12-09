@@ -34,6 +34,7 @@
         home-manager.follows = "home-manager";
       };
     };
+    # blaze.url = "github:indexable-inc/blaze";
   };
 
   outputs =
