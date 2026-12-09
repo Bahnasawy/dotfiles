@@ -4,9 +4,6 @@ Id_2=3ae0d1b8-f0cf-4631-91c4-c2ba0451e15f
 Number=2
 Rows=1
 
-[Effect-overview]
-BorderActivate=9
-
 [Plugins]
 hidecursorEnabled=true
 kwin4_effect_shapecornersEnabled=true
