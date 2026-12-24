@@ -1,0 +1,13 @@
+{
+  "name": "model-optimizer",
+  "owner": { "name": "Yousef Elbahnasawy" },
+  "description": "Model Optimizer: a Claude Code mod that picks the right model for each prompt",
+  "plugins": [
+    {
+      "name": "model-optimizer",
+      "source": "./plugins/model-optimizer",
+      "description": "Reads each prompt, picks the model tier it needs (Haiku, Sonnet, Opus or Fable), and offers to switch, or switches by itself in auto mode",
+      "version": "0.1.0"
+    }
+  ]
+}
