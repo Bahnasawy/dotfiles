@@ -1,6 +1,6 @@
 {
   "plugin": [
-    "oh-my-openagent@latest"
+    "oh-my-openagent@5.1.184"
   ],
   "$schema": "https://opencode.ai/config.json",
   "lsp": true,

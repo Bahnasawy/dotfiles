@@ -2,6 +2,6 @@
   "$schema": "https://opencode.ai/tui.json",
   "theme": "catppuccin",
   "plugin": [
-    "oh-my-openagent@latest"
+    "oh-my-openagent@5.1.184"
   ]
 }

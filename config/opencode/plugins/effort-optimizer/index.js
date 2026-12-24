@@ -2,13 +2,14 @@
 // Before a prompt is admitted, a quick classifier call picks the effort it needs with Ben's four
 // questions, then the session's model variant is switched to that level (auto mode), or the
 // terminal asks first (suggest mode). Options: { model: "provider/model#variant" }.
+// The prompt only goes to the session's own provider: the classifier is options.model when it is
+// from that provider, otherwise the session's model at its lowest variant.
 
 import { EffortOptimizer } from "./rpc.js"
 
 const ORDER = ["none", "minimal", "low", "medium", "high", "xhigh", "max"]
 const PICKS = ["low", "medium", "high", "xhigh", "max"]
 
-const DEFAULT_MODEL = "anthropic/claude-sonnet-5-5#low"
 const PICK_TIMEOUT_MS = 20_000
 const ACK_TIMEOUT_MS = 3_000
 const ANSWER_TIMEOUT_MS = 120_000
@@ -124,14 +125,14 @@ function within(ms, promise) {
 export default {
   id: "effort-optimizer",
   async setup(ctx) {
-    const classifier = parseModel(typeof ctx.options.model === "string" ? ctx.options.model : DEFAULT_MODEL)
+    const configured = typeof ctx.options.model === "string" ? parseModel(ctx.options.model) : undefined
     const log = (what, err) => console.error(`[effort-optimizer] ${what}: ${err instanceof Error ? err.message : String(err)}`)
 
     async function settings() {
       return {
         enabled: (await ctx.storage.get("enabled")) !== false,
         mode: (await ctx.storage.get("mode")) === "auto" ? "auto" : "suggest",
-        model: typeof ctx.options.model === "string" ? ctx.options.model : DEFAULT_MODEL,
+        model: typeof ctx.options.model === "string" ? ctx.options.model : "session model, lowest variant",
       }
     }
 
@@ -200,6 +201,11 @@ export default {
 
         const messages = await ctx.session.context({ sessionID }).catch(() => [])
         const lastReply = lastAssistantText(messages).slice(0, 600)
+        const lowest = [...variants].filter((v) => ORDER.includes(v)).sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b))[0]
+        const classifier =
+          configured?.providerID === providerID
+            ? configured
+            : { providerID, id: modelID, ...(lowest ? { variant: lowest } : {}) }
         const reply = await within(
           PICK_TIMEOUT_MS,
           ctx.experimental.generate.text({ model: classifier, prompt: pickPrompt(text.slice(0, 4000), lastReply, now) }),
