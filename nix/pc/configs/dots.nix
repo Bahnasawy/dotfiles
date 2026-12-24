@@ -1,4 +1,12 @@
-{ config, ... }: {
+{ config, lib, pkgs, ... }: {
+  # Turn on the git clean filter that strips autoMode from config/claude/settings.json
+  # (see config/claude/README.md), so the filter is set wherever the symlink is.
+  home.activation.claudeSettingsFilter = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    if [ -d /home/bahnasawy/dotfiles/.git ]; then
+      run ${pkgs.git}/bin/git -C /home/bahnasawy/dotfiles config filter.claude-settings.clean "${pkgs.jq}/bin/jq --indent 2 'del(.autoMode)'"
+      run ${pkgs.git}/bin/git -C /home/bahnasawy/dotfiles config filter.claude-settings.required true
+    fi
+  '';
   home.file = {
     ".config/kitty" = {
       source = config.lib.file.mkOutOfStoreSymlink /home/bahnasawy/dotfiles/config/kitty;
