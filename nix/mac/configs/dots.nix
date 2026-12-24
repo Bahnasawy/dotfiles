@@ -8,6 +8,22 @@
       run ${pkgs.git}/bin/git -C /Users/bahnasawy/dotfiles config filter.claude-settings.required true
     fi
   '';
+  # ~/.claude/settings.json links straight to the repo file. Only settings.json: the rest
+  # of ~/.claude is history, sessions, caches, plugin installs. Not a home.file entry:
+  # that link goes through the read-only Nix store, and Claude Code writes its temp file
+  # beside the first link target, so every settings write failed with EROFS.
+  home.activation.claudeSettingsLink = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    src=/Users/bahnasawy/dotfiles/config/claude/settings.json
+    dst=$HOME/.claude/settings.json
+    if [ ! -e "$src" ]; then
+      echo "claudeSettingsLink: $src is missing, leaving $dst alone" >&2
+    elif [ -e "$dst" ] && [ ! -L "$dst" ]; then
+      echo "claudeSettingsLink: $dst is a regular file, move it aside (see config/claude/README.md)" >&2
+    else
+      run mkdir -p "$HOME/.claude"
+      run ln -sfn "$src" "$dst"
+    fi
+  '';
   home = {
     file = {
       ".config/tmux" = {
@@ -77,11 +93,6 @@
       ".config/btop" = {
         source = config.lib.file.mkOutOfStoreSymlink "/Users/bahnasawy/dotfiles/config/btop";
         recursive = true;
-      };
-
-      # Only settings.json: the rest of ~/.claude is history, sessions, caches, plugin installs.
-      ".claude/settings.json" = {
-        source = config.lib.file.mkOutOfStoreSymlink "/Users/bahnasawy/dotfiles/config/claude/settings.json";
       };
 
       ".config/herdr" = {

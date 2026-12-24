@@ -1,8 +1,16 @@
 # Claude Code settings
 
-`~/.claude/settings.json` is a symlink to `config/claude/settings.json`, made by
-`.claude/settings.json` in each host's `nix/<host>/configs/dots.nix`. Only this file is
-shared: the rest of `~/.claude` (history, sessions, credentials, plugin cache) stays local.
+`~/.claude/settings.json` is a symlink to `config/claude/settings.json`, made in each
+host's `nix/<host>/configs/dots.nix`. Only this file is shared: the rest of `~/.claude`
+(history, sessions, credentials, plugin cache) stays local.
+
+The link must point straight at the repo file. A `home.file` entry links through the
+read-only Nix store, and Claude Code then fails every settings write with `EROFS` (plugin
+installs, `/model`, saved permissions). Each host makes the link in
+`home.activation.claudeSettingsLink` instead.
+
+`claude plugin marketplace add` writes an `extraKnownMarketplaces` block with this
+machine's absolute paths into the file. Delete it before committing.
 
 `autoMode` must live in the user settings file to take effect, but it holds work context
 that must not reach this public repo. A git clean filter (`.gitattributes` →

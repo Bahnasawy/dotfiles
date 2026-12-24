@@ -182,7 +182,26 @@
     "playwright@claude-plugins-official": true,
     "plugin-dev@claude-plugins-official": true,
     "expo@claude-plugins-official": true,
-    "model-optimizer@model-optimizer": true
+    "model-optimizer@model-optimizer": true,
+    "superpowers@anthropic-plugin-directory": true,
+    "code-review-anthropics@anthropic-plugin-directory": true,
+    "github@anthropic-plugin-directory": true,
+    "claude-md-management@anthropic-plugin-directory": true,
+    "claude-code-setup@anthropic-plugin-directory": true,
+    "ralph-loop@anthropic-plugin-directory": true,
+    "figma@claude-plugins-official": true,
+    "serena@anthropic-plugin-directory": true,
+    "explanatory-output-style@anthropic-plugin-directory": true,
+    "mattpocock-skills@claude-plugins-official": true,
+    "remember@claude-plugins-official": true,
+    "linear@anthropic-plugin-directory": true,
+    "claude-security@anthropic-plugin-directory": true,
+    "lua-lsp@claude-plugins-official": true,
+    "posthog@anthropic-plugin-directory": true,
+    "desktop-commander@anthropic-plugin-directory": true,
+    "netlify-skills@claude-plugins-official": true,
+    "neon@anthropic-plugin-directory": true,
+    "ui-theme-designer@anthropic-plugin-directory": true
   },
   "theme": "dark"
 }
