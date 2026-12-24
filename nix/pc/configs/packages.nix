@@ -71,7 +71,7 @@
     just
     mesa
     htop-vim
-    bridge-utils
+    iproute2
     awscli2
     flutter
     lua51Packages.tiktoken_core
@@ -116,6 +116,7 @@
     # ACP bridge for CodeCompanion's claude_code adapter
     claude-agent-acp
     tuios
+    bacon
   ];
 
   home.sessionVariables = {
@@ -247,6 +248,13 @@
 
     carapace = {
       enable = true;
+    };
+
+    # Raycast-style launcher. Runs as a user service; Meta+Space toggles it
+    # through the "toggle" action of vicinae.desktop (kglobalshortcutsrc).
+    vicinae = {
+      enable = true;
+      systemd.enable = true;
     };
 
     starship = {
