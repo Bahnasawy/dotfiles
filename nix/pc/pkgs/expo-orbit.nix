@@ -24,7 +24,13 @@
   pango,
   systemd,
   xdg-utils,
-  xorg,
+  libx11,
+  libxcomposite,
+  libxdamage,
+  libxext,
+  libxfixes,
+  libxrandr,
+  libxcb,
 }:
 
 # Expo Orbit isn't in nixpkgs; this repackages the upstream .deb, which bundles
@@ -60,13 +66,13 @@ stdenv.mkDerivation rec {
     nspr
     nss
     pango
-    xorg.libX11
-    xorg.libXcomposite
-    xorg.libXdamage
-    xorg.libXext
-    xorg.libXfixes
-    xorg.libXrandr
-    xorg.libxcb
+    libx11
+    libxcomposite
+    libxdamage
+    libxext
+    libxfixes
+    libxrandr
+    libxcb
   ];
 
   unpackPhase = ''

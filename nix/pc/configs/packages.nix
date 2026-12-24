@@ -6,9 +6,9 @@
 }:
 {
   home.packages = with pkgs; [
-    inputs.purple.packages.${pkgs.system}.default
+    inputs.purple.packages.${pkgs.stdenv.hostPlatform.system}.default
     (pkgs.callPackage ../pkgs/expo-orbit.nix { })
-    # inputs.blaze.packages.${pkgs.system}.default
+    # inputs.blaze.packages.${pkgs.stdenv.hostPlatform.system}.default
     neovim
     vim
     wget
