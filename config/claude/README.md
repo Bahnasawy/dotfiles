@@ -1,0 +1,35 @@
+# Claude Code settings
+
+`~/.claude/settings.json` is a symlink to `config/claude/settings.json`, made by
+`.claude/settings.json` in each host's `nix/<host>/configs/dots.nix`. Only this file is
+shared: the rest of `~/.claude` (history, sessions, credentials, plugin cache) stays local.
+
+`autoMode` must live in the user settings file to take effect, but it holds work context
+that must not reach this public repo. A git clean filter (`.gitattributes` →
+`strip-local.sh`) removes it whenever the file is staged. The filter is set in
+`.git/config`, which is not committed, so **each clone must enable it**.
+
+## Setting up another machine (hand this to an agent there)
+
+Run from the dotfiles clone (`/home/bahnasawy/dotfiles` on Linux,
+`/Users/bahnasawy/dotfiles` on macOS):
+
+1. Pull, then enable the filter. Do this before staging anything in `config/claude/`:
+   ```sh
+   git config filter.claude-settings.clean config/claude/strip-local.sh
+   git config filter.claude-settings.required true
+   ```
+   Requires `jq` on PATH. Check with `git check-attr filter config/claude/settings.json`
+   (should print `claude-settings`) and confirm `git diff config/claude/settings.json`
+   shows no `autoMode` change once you add one locally.
+2. If `~/.claude/settings.json` is a regular file, merge any machine-specific keys you want
+   to keep into `config/claude/settings.json` (machine-local, sensitive ones only under
+   `autoMode`), then move the old file aside: `mv ~/.claude/settings.json ~/.claude/settings.json.pre-dotfiles`.
+3. Rebuild so home-manager creates the symlink (e.g. `nh os switch` on NixOS,
+   `darwin-rebuild switch --flake ./nix#mac` on macOS).
+4. Install the local plugin marketplaces: `config/claude-plugins/sync.sh`.
+5. Add this machine's own `autoMode` block to `config/claude/settings.json` if wanted. It
+   stays local thanks to the filter.
+
+Never put secrets or work-identifying details anywhere in this file outside `autoMode`.
+Never commit from a clone without the filter once `autoMode` is in its working copy.

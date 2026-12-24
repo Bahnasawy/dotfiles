@@ -31,7 +31,7 @@ Personal dotfiles for **Yousef Elbahnasawy**, managed with **Nix flakes + home-m
 - Package lists live in `nix/<host>/configs/packages.nix`; system-level tuning in `system.nix`.
 - `stateVersion`: `pc` is `26.11`, `mac` is `26.05` — do not change unless deliberately bumping.
 - `config/opencode/` has a local `node_modules` (contains `@opencode-ai/plugin`) and `package.json`.
-- `config/claude-plugins/` holds local Claude Code plugin marketplaces. They are not symlinked; install per host with `config/claude-plugins/sync.sh` (registers each marketplace by local path and installs its plugins). `~/.claude/settings.json` is symlinked from `config/claude/settings.json`; keep machine-specific paths out of it.
+- `config/claude-plugins/` holds local Claude Code plugin marketplaces. They are not symlinked; install per host with `config/claude-plugins/sync.sh` (registers each marketplace by local path and installs its plugins). `~/.claude/settings.json` is symlinked from `config/claude/settings.json`; keep machine-specific paths out of it. A git clean filter strips `autoMode` from commits; see `config/claude/README.md`.
 - `.zprofile` holds macOS-only env exports (Homebrew paths, `OLLAMA_CONTEXT_LENGTH`); Zsh config itself was moved into Nix.
 - The repo also carries a `.jj` (Jujutsu) working copy.
 

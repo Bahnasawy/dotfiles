@@ -30,6 +30,10 @@
       recursive = true;
     };
 
+    # Only settings.json: the rest of ~/.claude is history, sessions, caches, plugin installs.
+    ".claude/settings.json".source =
+      config.lib.file.mkOutOfStoreSymlink /home/bahnasawy/dotfiles/config/claude/settings.json;
+
     ".config/herdr" = {
       source = config.lib.file.mkOutOfStoreSymlink /home/bahnasawy/dotfiles/config/herdr;
       recursive = true;
