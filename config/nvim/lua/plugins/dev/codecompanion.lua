@@ -20,8 +20,7 @@
 	opts = {
 		interactions = {
 			chat = {
-				-- Claude Code over ACP; needs `claude-agent-acp` on PATH
-				adapter = "claude_code",
+				adapter = "opencode",
 				tools = {
 					opts = {
 						default_tools = { "agent" },
