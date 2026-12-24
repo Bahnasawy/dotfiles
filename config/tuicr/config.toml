@@ -8,6 +8,7 @@ mouse = true
 leader = ";"
 wrap = false
 cursor_line = true
+relative_line_numbers = true
 scroll_offset = 4
 no_update_check = true
 
