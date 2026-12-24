@@ -29,6 +29,13 @@
             emulator
             platforms-android-37-0
             ndk-27-1-12297006
+            # Flutter 3.47 (GoQ): compileSdk 36 and NDK 28.2; AGP 8.11 defaults to
+            # build-tools 35, and some of its plugins compile against 34 and 35.
+            build-tools-35-0-0
+            platforms-android-36
+            platforms-android-35
+            platforms-android-34
+            ndk-28-2-13676358
             system-images-android-36-google-apis-arm64-v8a
             platform-tools
             cmake-3-22-1

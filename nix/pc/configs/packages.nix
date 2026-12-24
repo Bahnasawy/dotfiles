@@ -113,6 +113,8 @@
     mpv
     btop-rocm
     claude-code
+    # ACP bridge for CodeCompanion's claude_code adapter
+    claude-agent-acp
     tuios
   ];
 

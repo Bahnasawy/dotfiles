@@ -108,6 +108,10 @@
 
         (lib.mkOrder 700 ''
           export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense'
+          export PATH="/Users/bahnasawy/.bun/bin:$PATH"
+          if [ -n "$REX_BIN_DIR" ]; then
+              export PATH="$REX_BIN_DIR:$PATH"
+          fi
 
           # Used by the Claude Code GitHub plugin's MCP server
           if command -v gh >/dev/null; then
