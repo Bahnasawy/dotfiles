@@ -35,7 +35,7 @@ wmclasscomplete=false
 wmclassmatch=2
 
 [854ac35e-bd6f-46f6-8ce5-696177d70e8c]
-Description=Window settings for mpv
+Description=mpv PiP
 above=true
 aboverule=3
 decorationpolicy=none
@@ -46,12 +46,11 @@ maximizehoriz=false
 maximizehorizrule=3
 maximizevert=false
 maximizevertrule=3
-position=1778,1113
-positionrule=3
-size=782,327
-sizerule=3
+skippager=true
 skippagerrule=3
+skipswitcher=true
 skipswitcherrule=3
+skiptaskbar=true
 skiptaskbarrule=3
 types=1
 wmclass=mpv mpv

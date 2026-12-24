@@ -186,6 +186,12 @@ check_extras() {
   # Top bar hides while Zen is focused.
   is_link "$HOME/.local/share/kwin/scripts/zen-no-topbar"
   key kwinrc Plugins zen-no-topbarEnabled true
+  # mpv stays a bottom-right picture-in-picture at its own aspect ratio.
+  is_link "$HOME/.local/share/kwin/scripts/mpv-pip"
+  key kwinrc Plugins mpv-pipEnabled true
+  is_link "$HOME/.config/mpv/mpv.conf"
+  key kwinrulesrc 854ac35e-bd6f-46f6-8ce5-696177d70e8c positionrule ""
+  key kwinrulesrc 854ac35e-bd6f-46f6-8ce5-696177d70e8c sizerule ""
   grep -qs 'catppuccin-mocha-mauve' /etc/sddm.conf /etc/sddm.conf.d/* ||
     fail "SDDM theme is not catppuccin-mocha-mauve"
 }

@@ -135,6 +135,7 @@ ForegroundVisited=166,173,200
 [General]
 ColorScheme=CatppuccinMochaMauve
 ColorSchemeHash=2210a44b0c03078f89e279f6072bcad4bdd4bdb7
+DeviceLedsAccentColored=false
 fixed=JetBrainsMono Nerd Font,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 font=Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 menuFont=Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
@@ -156,6 +157,9 @@ Allow Expansion=false
 Automatically select filename extension=true
 Breadcrumb Navigation=false
 Decoration position=2
+LocationCombo Completionmode=5
+PathCombo Completionmode=5
+Show Bookmarks=false
 Show Full Path=false
 Show Inline Previews=true
 Show Preview=false

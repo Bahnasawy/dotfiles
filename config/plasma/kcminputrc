@@ -3,7 +3,7 @@ ExtraButton1=Key,Meta+Ctrl+Right
 ExtraButton2=Key,Meta+Ctrl+Left
 
 [Libinput][1356][3302][Sony Interactive Entertainment DualSense Wireless Controller Touchpad]
-Enabled=true
+Enabled=false
 
 [Libinput][2821][6460][ASUSTeK ROG FALCHION Mouse]
 PointerAccelerationProfile=1

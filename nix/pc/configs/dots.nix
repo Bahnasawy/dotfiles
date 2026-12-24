@@ -141,6 +141,11 @@
       config.lib.file.mkOutOfStoreSymlink /home/bahnasawy/dotfiles/config/zen/zen-logo-mocha.svg;
     ".local/share/kwin/scripts/zen-no-topbar".source =
       config.lib.file.mkOutOfStoreSymlink /home/bahnasawy/dotfiles/config/plasma/kwin-scripts/zen-no-topbar;
+    # mpv as picture-in-picture: the script places it, mpv.conf sizes it.
+    ".local/share/kwin/scripts/mpv-pip".source =
+      config.lib.file.mkOutOfStoreSymlink /home/bahnasawy/dotfiles/config/plasma/kwin-scripts/mpv-pip;
+    ".config/mpv/mpv.conf".source =
+      config.lib.file.mkOutOfStoreSymlink /home/bahnasawy/dotfiles/config/mpv/mpv.conf;
     ".config/panel-colorizer/presets/tight-glass".source =
       config.lib.file.mkOutOfStoreSymlink /home/bahnasawy/dotfiles/config/plasma/panel-colorizer/tight-glass;
     ".local/share/color-schemes/CatppuccinMochaMauve.colors".source =
