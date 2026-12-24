@@ -1,3 +1,8 @@
+-- Shell snippets lazygit runs to talk to the Neovim instance it is embedded in.
+local remote = { nvim = [[nvim --server "$NVIM"]] }
+remote.hide = remote.nvim .. [[ --remote-expr "v:lua.require'config.lazygit'.hide()"]]
+remote.quit = remote.nvim .. [[ --remote-expr "v:lua.require'config.lazygit'.quit()"]]
+
 return {
 	"folke/snacks.nvim",
 	--- @type snacks.Config
@@ -45,6 +50,24 @@ return {
 		},
 		image = {
 			enable = true,
+		},
+		lazygit = {
+			config = {
+				-- Open files from the embedded lazygit in this Neovim instance, in the
+				-- window lazygit was opened from (the preset alone opens a new tab).
+				os = {
+					editPreset = "nvim-remote",
+					edit = remote.hide .. " && " .. remote.nvim .. " --remote {{filename}} && " .. remote.quit,
+					editAtLine = remote.hide
+						.. " && "
+						.. remote.nvim
+						.. " --remote {{filename}} && "
+						.. remote.nvim
+						.. [[ --remote-send "<Cmd>{{line}}<CR>" && ]]
+						.. remote.quit,
+					openDirInEditor = remote.hide .. " && " .. remote.nvim .. " --remote {{dir}} && " .. remote.quit,
+				},
+			},
 		},
 	},
 	keys = {

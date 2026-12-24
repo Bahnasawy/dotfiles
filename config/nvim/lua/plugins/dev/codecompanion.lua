@@ -20,8 +20,8 @@
 	opts = {
 		interactions = {
 			chat = {
-				adapter = "opencode",
-				model = "openai/gpt-5.6-terra",
+				-- Claude Code over ACP; needs `claude-agent-acp` on PATH
+				adapter = "claude_code",
 				tools = {
 					opts = {
 						default_tools = { "agent" },
