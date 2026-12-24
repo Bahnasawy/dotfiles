@@ -19,6 +19,7 @@ Run from the dotfiles clone (`/home/bahnasawy/dotfiles` on Linux,
    host without home-manager, run:
    ```sh
    git config filter.claude-settings.clean config/claude/strip-local.sh
+   git config filter.claude-settings.smudge cat
    git config filter.claude-settings.required true
    ```
    (needs `jq` on PATH). After the rebuild, check with `git check-attr filter config/claude/settings.json`

@@ -4,6 +4,7 @@
   home.activation.claudeSettingsFilter = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     if [ -d /Users/bahnasawy/dotfiles/.git ]; then
       run ${pkgs.git}/bin/git -C /Users/bahnasawy/dotfiles config filter.claude-settings.clean "${pkgs.jq}/bin/jq --indent 2 'del(.autoMode)'"
+      run ${pkgs.git}/bin/git -C /Users/bahnasawy/dotfiles config filter.claude-settings.smudge cat
       run ${pkgs.git}/bin/git -C /Users/bahnasawy/dotfiles config filter.claude-settings.required true
     fi
   '';
