@@ -190,7 +190,6 @@
     "claude-code-setup@anthropic-plugin-directory": true,
     "ralph-loop@anthropic-plugin-directory": true,
     "figma@claude-plugins-official": true,
-    "serena@anthropic-plugin-directory": true,
     "explanatory-output-style@anthropic-plugin-directory": true,
     "mattpocock-skills@claude-plugins-official": true,
     "remember@claude-plugins-official": true,

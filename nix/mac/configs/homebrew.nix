@@ -25,7 +25,6 @@ _: {
       "fastlane"
       "bun"
       "libiconv"
-      "tmux-fingers"
       "watchman"
       "purple"
       "openclaw-cli"
@@ -34,7 +33,6 @@ _: {
     ];
     taps = [
       "oven-sh/bun"
-      "morantron/tmux-fingers"
       "nubjs/tap"
       "erickochen/purple"
     ];

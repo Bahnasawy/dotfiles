@@ -40,19 +40,15 @@
     bacon
     exercism
     zig
-    tmux
     just
     lazydocker
     awscli2
-    gitmux
     television
-    sesh
     neovim
     postgresql
     jujutsu
     blazingjj
     curl
-    herdr
     tuios
     # 18.23.0: PTY e2e tests (e2e_capture, e2e_pty) fail in the darwin sandbox
     (atuin.overrideAttrs { doCheck = false; })
@@ -152,13 +148,6 @@
 
           clone-index-repo() {
             gh repo clone "Index-Infotech/$1" -- -c core.sshCommand="ssh -i ~/.ssh/index"
-          }
-
-          herdr-lazy() {
-            local root
-            root=$(herdr plugin list --json | python3 -c \
-              "import json,sys;print([p['plugin_root'] for p in json.load(sys.stdin)['result']['plugins'] if p['plugin_id']=='herdr-lazy'][0])")
-            "$root/target/release/herdr-lazy" "$@"
           }
 
           eval "$(atuin init zsh)"

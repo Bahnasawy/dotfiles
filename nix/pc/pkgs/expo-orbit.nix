@@ -1,7 +1,6 @@
 {
   lib,
   stdenv,
-  fetchurl,
   dpkg,
   autoPatchelfHook,
   makeWrapper,
@@ -39,7 +38,8 @@ stdenv.mkDerivation rec {
   pname = "expo-orbit";
   version = "2.8.1";
 
-  src = fetchurl {
+  # builtin:fetchurl: the Nix daemon downloads it, not curl in a sandboxed build.
+  src = import <nix/fetchurl.nix> {
     url = "https://github.com/expo/orbit/releases/download/expo-orbit-v${version}/expo-orbit_${version}_amd64.deb";
     hash = "sha256-FhfExImaFTHEyK5zqeuExvlFLWECZ16Gk2DBGFlVc0g=";
   };

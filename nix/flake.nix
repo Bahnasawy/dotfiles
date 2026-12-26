@@ -21,6 +21,16 @@
     nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
     purple.url = "github:erickochen/purple";
     nix-openclaw.url = "github:openclaw/nix-openclaw";
+    # opencode from the latest GitHub release binaries; ./flakes/opencode/update.sh bumps it.
+    opencode = {
+      url = "path:./flakes/opencode";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # bun from the latest GitHub release binaries; ./flakes/bun/update.sh bumps it.
+    bun = {
+      url = "path:./flakes/bun";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     android-nixpkgs = {
       url = "github:tadfisher/android-nixpkgs";
@@ -51,6 +61,8 @@
       zen-browser,
       purple,
       nix-openclaw,
+      opencode,
+      bun,
     }@inputs:
     let
       linuxPackages = nixpkgs.legacyPackages.x86_64-linux;
@@ -61,6 +73,9 @@
         neovim.overlays.default
         android-nixpkgs.overlays.default
         inputs.nix-openclaw.overlays.default
+        opencode.overlays.default
+        bun.overlays.default
+        (import ./overlays/nix-downloader.nix)
       ];
     in
     {

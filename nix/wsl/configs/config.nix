@@ -6,10 +6,6 @@
         source = config.lib.file.mkOutOfStoreSymlink /home/bahnasawy/dotfiles/config/nvim;
         recursive = true;
       };
-      ".config/tmux" = {
-        source = config.lib.file.mkOutOfStoreSymlink /home/bahnasawy/dotfiles/config/tmux;
-        recursive = true;
-      };
       ".config/ghostty" = {
         source = config.lib.file.mkOutOfStoreSymlink "/home/bahnasawy/dotfiles/config/ghostty";
         recursive = true;

@@ -26,10 +26,6 @@
   '';
   home = {
     file = {
-      ".config/tmux" = {
-        source = config.lib.file.mkOutOfStoreSymlink "/Users/bahnasawy/dotfiles/config/tmux";
-        recursive = true;
-      };
       ".config/opencode" = {
         source = config.lib.file.mkOutOfStoreSymlink "/Users/bahnasawy/dotfiles/config/opencode";
         recursive = true;
@@ -66,18 +62,11 @@
         source = config.lib.file.mkOutOfStoreSymlink "/Users/bahnasawy/dotfiles/config/gh-dash";
         recursive = true;
       };
-      ".gitmux.conf" = {
-        source = config.lib.file.mkOutOfStoreSymlink "/Users/bahnasawy/dotfiles/config/gitmux.conf";
-      };
       ".cargo/config.toml" = {
         text = ''
           [target.aarch64-apple-darwin]
           rustflags = ["-L/opt/homebrew/Cellar/libiconv/1.18/lib"]
         '';
-      };
-      ".config/sesh" = {
-        source = config.lib.file.mkOutOfStoreSymlink "/Users/bahnasawy/dotfiles/config/sesh";
-        recursive = true;
       };
 
       ".config/atuin" = {
@@ -95,10 +84,6 @@
         recursive = true;
       };
 
-      ".config/herdr" = {
-        source = config.lib.file.mkOutOfStoreSymlink "/Users/bahnasawy/dotfiles/config/herdr";
-        recursive = true;
-      };
     };
   };
 }

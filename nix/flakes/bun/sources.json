@@ -1,0 +1,21 @@
+{
+  "version": "1.5.0",
+  "assets": {
+    "aarch64-darwin": {
+      "name": "bun-darwin-aarch64.zip",
+      "hash": "sha256-8ZTCyXwYzzseVbW+hrzG8x2PthThltomaYbfRAJ+bmc="
+    },
+    "aarch64-linux": {
+      "name": "bun-linux-aarch64.zip",
+      "hash": "sha256-JPAjC8twdHz0iSAZeiK6TgV9Z2NjgaOnZLanf3Bi8Vk="
+    },
+    "x86_64-darwin": {
+      "name": "bun-darwin-x64.zip",
+      "hash": "sha256-AvwRv4SuT8D/i2PnRPTiVZmidxCeFE9lsOL0kbyeKdU="
+    },
+    "x86_64-linux": {
+      "name": "bun-linux-x64.zip",
+      "hash": "sha256-qIJw1DASw90L9B8Zd691OFHDg7F5yImuHbqCLENTO44="
+    }
+  }
+}

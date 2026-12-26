@@ -35,10 +35,10 @@
       recursive = true;
     };
 
-    ".config/sesh" = {
-      source = config.lib.file.mkOutOfStoreSymlink /home/bahnasawy/dotfiles/config/sesh;
-      recursive = true;
-    };
+    # Loaded by config/opencode/plugins/claude-auth.js, so opencode uses the
+    # Nix-built plugin rather than fetching it from npm.
+    ".local/share/opencode-nix-plugins/opencode-claude-auth".source =
+      "${pkgs.opencode-claude-auth}/lib/node_modules/opencode-claude-auth";
 
     ".config/neovide" = {
       source = config.lib.file.mkOutOfStoreSymlink /home/bahnasawy/dotfiles/config/neovide;
@@ -52,11 +52,6 @@
 
     ".config/btop" = {
       source = config.lib.file.mkOutOfStoreSymlink /home/bahnasawy/dotfiles/config/btop;
-      recursive = true;
-    };
-
-    ".config/herdr" = {
-      source = config.lib.file.mkOutOfStoreSymlink /home/bahnasawy/dotfiles/config/herdr;
       recursive = true;
     };
 
@@ -77,11 +72,6 @@
 
     ".config/nvim" = {
       source = config.lib.file.mkOutOfStoreSymlink /home/bahnasawy/dotfiles/config/nvim;
-      recursive = true;
-    };
-
-    ".config/tmux" = {
-      source = config.lib.file.mkOutOfStoreSymlink /home/bahnasawy/dotfiles/config/tmux;
       recursive = true;
     };
 
@@ -151,8 +141,5 @@
     ".local/share/color-schemes/CatppuccinMochaMauve.colors".source =
       config.lib.file.mkOutOfStoreSymlink /home/bahnasawy/dotfiles/config/plasma/color-schemes/CatppuccinMochaMauve.colors;
 
-    ".gitmux.conf" = {
-      source = config.lib.file.mkOutOfStoreSymlink /home/bahnasawy/dotfiles/config/gitmux.conf;
-    };
   };
 }

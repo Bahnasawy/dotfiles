@@ -57,7 +57,6 @@
     gobject-introspection
     gtk4
     python313Packages.evdev
-    tmux
     devbox
     lazydocker
     imagemagick
@@ -78,7 +77,7 @@
     transmission_4-qt
     protontricks
     duckdb
-    stremio-linux-shell
+    # stremio-linux-shell
     catppuccin-kde
     # Plasma rice (config lives in config/plasma, see docs/superpowers/specs)
     darkly
@@ -95,16 +94,15 @@
     lutris
     webkitgtk_6_0
     nix-index
-    television
-    sesh
     wmctrl
     kdotool # query/manipulate KWin windows for desktop automation
     gvproxy
     netavark
     passt
     opencode
+    bun
+    opencode-claude-auth
     teamviewer
-    herdr
     tuicr
     libsecret
     anydesk
@@ -139,7 +137,8 @@
         CROSS_CONTAINER_OPTS = "--platform=linux/amd64";
         NIX_PATH = "/home/bahnasawy/.nix-defexpr/channels:nixpkgs=flake:nixpkgs:/nix/var/nix/profiles/per-user/root/channels";
         BUN_INSTALL = "$HOME/.bun";
-        PATH = "$HOME/.local/bin:$HOME/.cargo/bin:$BUN_INSTALL/bin:$PATH";
+        # $BUN_INSTALL/bin holds `bun add -g` globals only; bun itself comes from Nix.
+        PATH = "$HOME/.local/bin:$HOME/.cargo/bin:$PATH:$BUN_INSTALL/bin";
       };
 
       defaultKeymap = "viins";
@@ -212,13 +211,6 @@
 
           clone-index-repo() {
             gh repo clone "Index-Infotech/$1" -- -c core.sshCommand="ssh -i ~/.ssh/index"
-          }
-
-          herdr-lazy() {
-            local root
-            root=$(herdr plugin list --json | python3 -c \
-              "import json,sys;print([p['plugin_root'] for p in json.load(sys.stdin)['result']['plugins'] if p['plugin_id']=='herdr-lazy'][0])")
-            "$root/target/release/herdr-lazy" "$@"
           }
 
           eval "$(atuin init zsh)"

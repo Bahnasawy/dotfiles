@@ -5,7 +5,7 @@ Personal dotfiles for **Yousef Elbahnasawy**, managed with **Nix flakes + home-m
 ## Repository layout
 
 - `config/` — application configs, symlinked via `mkOutOfStoreSymlink` in each host's `dots.nix`. Most are editors/tools:
-  - `nvim` (LazyVim), `tmux`, `kitty`, `ghostty`, `yazi`, `bat`, `sesh`, `herdr`, `opencode`, `tuicr`, `git`, `gh-dash`, `raycast` (macOS only)
+  - `nvim` (LazyVim), `kitty`, `ghostty`, `yazi`, `bat`, `opencode`, `tuicr`, `git`, `gh-dash`, `raycast` (macOS only)
 - `nix/` — Nix flake with per-host configs:
   - `flake.nix` — inputs and all machine definitions
   - `<host>/configuration.nix` — NixOS/nix-darwin system config

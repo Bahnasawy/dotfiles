@@ -12,8 +12,3 @@ keybind = ctrl+enter=unbind
 keybind = alt+arrow_left=unbind
 keybind = alt+arrow_right=unbind
 
-# >>> herdr-radar font block
-font-family = "Herdr Agent Icons Max"
-font-codepoint-map = U+E1A0-U+E1B6="Herdr Agent Icons Max"
-font-codepoint-map = U+E1C0-U+E1C5="Herdr Agent Icons Max"
-# <<< herdr-radar font block

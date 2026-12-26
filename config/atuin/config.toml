@@ -11,5 +11,3 @@ search_mode = "fuzzy"
 filter_mode = "global"
 history_limit = 999999
 
-[tmux]
-enabled = true

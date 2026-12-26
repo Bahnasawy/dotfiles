@@ -1,0 +1,21 @@
+{
+  "version": "2.6.7",
+  "assets": {
+    "aarch64-darwin": {
+      "name": "opencode-darwin-arm64.zip",
+      "hash": "sha256-2eM9yGEXhPmL/fKQpD+jzQjGw9qB4kG+pYP+CccozlE="
+    },
+    "aarch64-linux": {
+      "name": "opencode-linux-arm64.tar.gz",
+      "hash": "sha256-DfqQ2cgLIy0Be20UQyMG5H7Ukeueme/fKowrTiYe4YQ="
+    },
+    "x86_64-darwin": {
+      "name": "opencode-darwin-x64.zip",
+      "hash": "sha256-sT41oJGqVmCoeOxH9XJmXJVCWd5hC9y76Dd/Km7pNQw="
+    },
+    "x86_64-linux": {
+      "name": "opencode-linux-x64.tar.gz",
+      "hash": "sha256-Uoyo8x4SYKwS46GJgidjf+xSVP0ChvC1bb50C4uochc="
+    }
+  }
+}
