@@ -11,3 +11,6 @@ vim.diagnostic.config({
 
 vim.lsp.inlay_hint.enable(false)
 vim.o.fillchars = "eob: ,fold: ,foldopen:,foldsep: ,foldinner: ,foldclose:"
+
+-- Rust: let bacon-ls own diagnostics so rust-analyzer doesn't also run cargo check on save.
+vim.g.lazyvim_rust_diagnostics = "bacon-ls"

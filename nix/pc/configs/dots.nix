@@ -116,6 +116,8 @@
       config.lib.file.mkOutOfStoreSymlink /home/bahnasawy/dotfiles/config/plasma/powerdevilrc;
     ".config/kscreenlockerrc".source =
       config.lib.file.mkOutOfStoreSymlink /home/bahnasawy/dotfiles/config/plasma/kscreenlockerrc;
+    ".config/baloofilerc".source =
+      config.lib.file.mkOutOfStoreSymlink /home/bahnasawy/dotfiles/config/plasma/baloofilerc;
     ".config/darklyrc".source =
       config.lib.file.mkOutOfStoreSymlink /home/bahnasawy/dotfiles/config/plasma/darklyrc;
     # gtk-3.0/gtk.css and gtk-4.0/gtk.css are NOT linked: Plasma's GTK helper
