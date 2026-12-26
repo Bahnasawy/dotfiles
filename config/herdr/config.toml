@@ -1,8 +1,0 @@
-onboarding = false
-
-# ~/.config/herdr/config.toml
-[[keys.command]]
-key = "prefix+shift+m"
-type = "plugin_action"
-command = "herdr-lazy.manage"
-description = "manage plugins"
