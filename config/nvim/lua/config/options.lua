@@ -4,6 +4,7 @@
 
 vim.g.mapleader = ","
 vim.g.maplocalleader = "\\"
+vim.g.lazyvim_lua_lsp = "emmylua_ls"
 
 vim.diagnostic.config({
 	update_in_insert = false, -- key setting
