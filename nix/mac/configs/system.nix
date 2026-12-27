@@ -30,9 +30,6 @@
       dock = {
         autohide = true;
         orientation = "left";
-        persistent-apps = [
-          "/Applications/Arc.app"
-        ];
       };
       finder.FXPreferredViewStyle = "clmv";
       finder.ShowPathbar = true;

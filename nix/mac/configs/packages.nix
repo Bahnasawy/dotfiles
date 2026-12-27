@@ -70,13 +70,13 @@
       sessionVariables = {
         NIX_LDFLAGS = "${pkgs.libiconv}/lib";
         LIBSQLITE = "${pkgs.sqlite.out}/lib/libsqlite3.dylib";
-        ANDROID_HOME = "/Users/bahnasawy/Android/sdk";
-        ANDROID_SDK_ROOT = "/Users/bahnasawy/Android/sdk";
+        ANDROID_HOME = "$HOME/Android/sdk";
+        ANDROID_SDK_ROOT = "$HOME/Android/sdk";
         CHROME_EXECUTABLE = "/Applications/Dia.app/Contents/MacOS/Dia";
         CROSS_CONTAINER_ENGINE = "podman";
         CROSS_CONTAINER_OPTS = "--platform=linux/amd64";
-        XDG_CONFIG_HOME = "/Users/bahnasawy/.config";
-        NIX_PATH = "/Users/bahnasawy/.nix-defexpr/channels:nixpkgs=flake:nixpkgs:/nix/var/nix/profiles/per-user/root/channels";
+        XDG_CONFIG_HOME = "$HOME/.config";
+        NIX_PATH = "$HOME/.nix-defexpr/channels:nixpkgs=flake:nixpkgs:/nix/var/nix/profiles/per-user/root/channels";
       };
 
       defaultKeymap = "viins";
@@ -108,7 +108,8 @@
 
         (lib.mkOrder 700 ''
           export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense'
-          export PATH="/Users/bahnasawy/.bun/bin:$PATH"
+          export PATH="$HOME/.bun/bin:$PATH"
+          export PATH="$HOME/.blaze/bin:$PATH"
           if [ -n "$REX_BIN_DIR" ]; then
               export PATH="$REX_BIN_DIR:$PATH"
           fi
