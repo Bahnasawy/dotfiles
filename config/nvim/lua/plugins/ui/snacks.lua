@@ -9,14 +9,8 @@ return {
 	opts = {
 		bigfile = { enabled = false },
 		quickfile = { enabled = true },
-		animate = {
-			duration = 1,
-		},
-		scroll = {
-			animate = {
-				duration = 1,
-			},
-		},
+		animate = { enabled = false },
+		scroll = { enabled = false },
 		dashboard = {
 			enabled = true,
 			sections = {
