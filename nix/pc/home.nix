@@ -22,6 +22,7 @@ in
     inputs.zen-browser.homeModules.beta
     ./configs/packages.nix
     ./configs/dots.nix
+    ./configs/native-dev.nix
     # inputs.android-nixpkgs.hmModule
     # {
     #   android-sdk = {

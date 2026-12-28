@@ -35,6 +35,7 @@
     cargo
     rustc
     rust-analyzer
+    rustfmt
     lua5_1
     gzip
     ghostty

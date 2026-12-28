@@ -115,6 +115,13 @@
     enable32Bit = true;
   };
 
+  # Compressed in-RAM swap, used before the disk swap partition (priority 5 vs -1).
+  # Cheap overflow for compile spikes instead of stalling on disk I/O.
+  zramSwap = {
+    enable = true;
+    memoryPercent = 50;
+  };
+
   boot.kernelParams = [
     "video=DP-1:2560x1440@170"
     "video=HDMI-A-1:1920x1080@60"

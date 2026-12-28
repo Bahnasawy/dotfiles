@@ -42,6 +42,7 @@
     cargo
     rustc
     rust-analyzer
+    rustfmt
     home-manager
     bitwarden-cli
   ];
